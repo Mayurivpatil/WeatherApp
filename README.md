@@ -18,7 +18,7 @@ A modern, responsive Weather Web Application built with HTML5, JavaScript, and T
 ## 🚀 How to Run Locally
 1. Clone the repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/WeatherApp.git
+   git clone https://github.com/Mayurivpatil/WeatherApp.git
    cd WeatherApp
    ```
 2. Install dependencies:

@@ -1,7 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./Public/**/*.{html,js}",
     "./src/**/*.{html,js}",
     "./*.html"
   ],
@@ -10,5 +9,4 @@ module.exports = {
   },
   plugins: [],
 }
-
 

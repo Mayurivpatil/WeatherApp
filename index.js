@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return { text: 'Cloudy', icon: 'sun.png' };
     }
 
-    // Convert Temp based on Unit
+    // Convert Temp based on Unit (Fahrenheit or Celsius)
     function formatTemp(tempC) {
         if (currentUnit === 'F') {
             return `${Math.round((tempC * 9) / 5 + 32)}°F`;
@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const trimmed = cityName.trim().toLowerCase();
 
         try {
-            // Geocoding request
+            // Geocoding request (Convert City into Latitude and Longitude means exact area for weather)
             const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=en&format=json`);
             const geoData = await geoRes.json();
 
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const lon = city.longitude;
                 const displayName = `${city.name}${city.country_code ? ', ' + city.country_code.toUpperCase() : ''}`;
 
-                // Weather request
+                // Weather request (After getting lat/lon, fetch weather data)
                 const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m`);
                 const weatherData = await weatherRes.json();
 
@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Fetch Weather by Geolocation Lat/Lon
+    // Fetch Weather by Geolocation Lat/Lon (Current Location)
     async function fetchWeatherByCoords(lat, lon) {
         showLoading();
         try {
@@ -206,6 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // convert temperature between Celsius and Fahrenheit
     if (unitToggleBtn) {
         unitToggleBtn.addEventListener('click', () => {
             currentUnit = currentUnit === 'C' ? 'F' : 'C';
@@ -216,6 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // city pills click event to fetch weather for that city
     quickCityPills.forEach(pill => {
         pill.addEventListener('click', () => {
             const city = pill.getAttribute('data-city');

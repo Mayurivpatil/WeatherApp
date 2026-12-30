@@ -1,21 +1,11 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  body {
-    font-family: 'Outfit', sans-serif;
-  }
-}
-
 :root {
   color-scheme: light;
   --sky-left: #38BCF8;
   --blue-mid: #44A4F6;
   --violet-right: #6366F1;
   --deep-navy: #1F2651;
+  --navy-rgb: 31, 38, 81;
   --glass: rgba(255, 255, 255, 0.18);
-  --line: rgba(255, 255, 255, 0.18);
   --app-gradient: linear-gradient(135deg, var(--sky-left) 0%, var(--blue-mid) 35%, var(--violet-right) 100%);
 }
 
@@ -23,22 +13,36 @@
   box-sizing: border-box;
 }
 
+h1, h2, p {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
 body {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
   color: #fff;
+  font-family: 'Outfit', sans-serif;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   background:
-    radial-gradient(circle at 100% 100%, rgba(31, 38, 81, 0.55), transparent 42rem),
+    radial-gradient(circle at 100% 100%, rgba(var(--navy-rgb), 0.55), transparent 42rem),
     var(--app-gradient);
-}
-
-button, input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
 }
 
 .weather-orb {
@@ -66,7 +70,6 @@ button {
 
 .dashboard {
   width: min(1120px, calc(100% - 40px));
-  min-height: 100vh;
   margin: 0 auto;
   padding: 28px 0 44px;
 }
@@ -82,7 +85,6 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #fff;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -94,10 +96,10 @@ button {
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass);
   border-radius: 12px;
   background: var(--glass);
-  box-shadow: 0 10px 30px rgba(31, 38, 81, 0.22);
+  box-shadow: 0 10px 30px rgba(var(--navy-rgb), 0.22);
 }
 
 .brand-mark img {
@@ -112,10 +114,14 @@ button {
   min-width: 76px;
   height: 40px;
   padding: 5px 7px 5px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass);
   border-radius: 999px;
-  color: #fff;
   background: var(--glass);
+  transition: background 180ms ease;
+}
+
+.unit-toggle:hover {
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .unit-toggle > span:first-child {
@@ -130,7 +136,7 @@ button {
   width: 29px;
   height: 18px;
   border-radius: 999px;
-  background: rgba(31, 38, 81, 0.28);
+  background: rgba(var(--navy-rgb), 0.28);
   transition: background 180ms ease;
 }
 
@@ -162,10 +168,10 @@ button {
   display: flex;
   align-items: center;
   height: 58px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass);
   border-radius: 18px;
   background: var(--glass);
-  box-shadow: 0 18px 55px rgba(31, 38, 81, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 18px 55px rgba(var(--navy-rgb), 0.18);
   backdrop-filter: blur(18px);
   transition: border-color 180ms ease, background 180ms ease;
 }
@@ -191,13 +197,12 @@ button {
   border: 0;
   outline: 0;
   padding: 0 14px;
-  color: #fff;
   background: transparent;
   font-size: 14px;
 }
 
 .search-form input::placeholder {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .location-button,
@@ -226,11 +231,10 @@ button {
 .search-button {
   margin-right: 8px;
   padding: 0 18px;
-  color: #fff;
   background: var(--app-gradient);
   font-size: 13px;
   font-weight: 800;
-  box-shadow: 0 8px 24px rgba(31, 38, 81, 0.28);
+  box-shadow: 0 8px 24px rgba(var(--navy-rgb), 0.28);
 }
 
 .location-button:hover,
@@ -254,7 +258,7 @@ button {
   border: 1px solid transparent;
   border-radius: 999px;
   padding: 0 14px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.85);
   background: transparent;
   font-size: 12px;
   font-weight: 700;
@@ -323,12 +327,11 @@ button {
 }
 
 .current-card {
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 24px;
   background: var(--glass);
-  box-shadow: 0 24px 70px rgba(31, 38, 81, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 24px 70px rgba(var(--navy-rgb), 0.28);
   backdrop-filter: blur(22px);
-  min-height: 510px;
   padding: 28px;
 }
 
@@ -340,7 +343,7 @@ button {
 
 .eyebrow {
   margin: 0 0 5px;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.85);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -355,7 +358,7 @@ button {
 
 .date-text {
   margin: 5px 0 0;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.85);
   font-size: 12px;
 }
 
@@ -364,7 +367,7 @@ button {
   align-items: center;
   gap: 7px;
   height: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--glass);
   border-radius: 999px;
   padding: 0 10px;
   color: rgba(255, 255, 255, 0.86);
@@ -386,7 +389,7 @@ button {
 .temperature-block {
   display: flex;
   align-items: center;
-  min-height: 275px;
+  padding: 10px 0 22px;
   gap: 22px;
 }
 
@@ -417,14 +420,15 @@ button {
 .temperature-block h2 {
   margin: 0;
   font-size: clamp(64px, 8vw, 92px);
-  line-height: 0.9;
-  letter-spacing: -0.075em;
-  text-shadow: 0 12px 38px rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 10px 32px rgba(var(--navy-rgb), 0.25);
 }
 
 .temperature-block p {
   margin: 16px 0 0 5px;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.92);
   font-size: 16px;
   font-weight: 600;
 }
@@ -441,15 +445,18 @@ button {
   min-width: 0;
   height: 82px;
   gap: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 16px;
   padding: 10px;
   background: var(--glass);
-  transition: transform 180ms ease, background 180ms ease;
+  box-shadow: 0 10px 28px rgba(var(--navy-rgb), 0.12);
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
 }
 
 .metric-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .metric-icon {
@@ -458,7 +465,9 @@ button {
   height: 38px;
   flex: 0 0 38px;
   place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 12px;
+  background: rgba(var(--navy-rgb), 0.22);
 }
 
 .metric-icon svg {
@@ -466,35 +475,27 @@ button {
   height: 22px;
 }
 
-.metric-icon.amber { background: rgba(232, 180, 91, 0.12); }
-.metric-icon.blue { background: rgba(68, 164, 246, 0.18); }
-.metric-icon.teal { background: rgba(86, 187, 176, 0.12); }
-.metric-icon.violet { background: rgba(99, 102, 241, 0.18); }
-
-.metric-card p {
+.metric-card p,
+.metric-card strong {
   overflow: hidden;
-  margin: 0 0 3px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.metric-card p {
+  margin: 0 0 3px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 11px;
+}
+
 .metric-card strong {
   display: block;
-  overflow: hidden;
   font-size: 13px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 @media (max-width: 860px) {
   .dashboard {
     width: min(680px, calc(100% - 28px));
-  }
-
-  .weather-layout {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -543,12 +544,10 @@ button {
 
   .current-card {
     border-radius: 20px;
-    min-height: 0;
     padding: 20px;
   }
 
   .temperature-block {
-    min-height: 240px;
     justify-content: center;
     gap: 4px;
   }

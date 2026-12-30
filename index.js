@@ -149,14 +149,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            showError(`City "${cityName}" not found. Showing Pune weather.`);
-            renderWeather(fallbackCities['pune']);
+            showError(`City "${cityName}" not found. Showing Mumbai weather.`);
+            renderWeather(fallbackCities['mumbai']);
         } catch (err) {
             console.warn('API error, falling back to cached city:', err);
             if (fallbackCities[trimmed]) {
                 renderWeather(fallbackCities[trimmed]);
             } else {
-                renderWeather(fallbackCities['pune']);
+                renderWeather(fallbackCities['mumbai']);
             }
         }
     }
@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } catch (err) {
             showError('Could not fetch location weather.');
-            renderWeather(fallbackCities['pune']);
+            renderWeather(fallbackCities['mumbai']);
         }
     }
 
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     },
                     (err) => {
                         showError('Location access denied or unavailable.');
-                        renderWeather(fallbackCities['pune']);
+                        renderWeather(fallbackCities['mumbai']);
                     }
                 );
             } else {
@@ -244,6 +244,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Initial Load - Pune Weather
-    fetchWeatherByCity('Pune');
+    // Initial Load - Mumbai Weather
+    fetchWeatherByCity('Mumbai');
 });

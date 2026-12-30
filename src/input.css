@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -11,9 +9,14 @@
 }
 
 :root {
-  color-scheme: dark;
-  --panel: rgba(20, 38, 65, 0.82);
-  --line: rgba(184, 206, 235, 0.12);
+  color-scheme: light;
+  --sky-left: #38BCF8;
+  --blue-mid: #44A4F6;
+  --violet-right: #6366F1;
+  --deep-navy: #1F2651;
+  --glass: rgba(255, 255, 255, 0.18);
+  --line: rgba(255, 255, 255, 0.18);
+  --app-gradient: linear-gradient(135deg, var(--sky-left) 0%, var(--blue-mid) 35%, var(--violet-right) 100%);
 }
 
 * {
@@ -24,11 +27,10 @@ body {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
-  color: #f8fbff;
+  color: #fff;
   background:
-    radial-gradient(circle at 12% 12%, rgba(72, 157, 210, 0.22), transparent 25rem),
-    radial-gradient(circle at 88% 82%, rgba(73, 104, 166, 0.18), transparent 28rem),
-    linear-gradient(135deg, #0b1424 0%, #122238 55%, #09111f 100%);
+    radial-gradient(circle at 100% 100%, rgba(31, 38, 81, 0.55), transparent 42rem),
+    var(--app-gradient);
 }
 
 button, input {
@@ -53,13 +55,13 @@ button {
 .orb-one {
   top: -12rem;
   right: 8%;
-  background: #74d4ff;
+  background: var(--sky-left);
 }
 
 .orb-two {
   bottom: -14rem;
   left: 5%;
-  background: #6f72e8;
+  background: var(--deep-navy);
 }
 
 .dashboard {
@@ -92,10 +94,10 @@ button {
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  background: var(--glass);
+  box-shadow: 0 10px 30px rgba(31, 38, 81, 0.22);
 }
 
 .brand-mark img {
@@ -113,7 +115,7 @@ button {
   border: 1px solid var(--line);
   border-radius: 999px;
   color: #fff;
-  background: rgba(255, 255, 255, 0.055);
+  background: var(--glass);
 }
 
 .unit-toggle > span:first-child {
@@ -128,7 +130,7 @@ button {
   width: 29px;
   height: 18px;
   border-radius: 999px;
-  background: rgba(149, 179, 215, 0.22);
+  background: rgba(31, 38, 81, 0.28);
   transition: background 180ms ease;
 }
 
@@ -149,7 +151,7 @@ button {
 }
 
 .unit-toggle.fahrenheit .unit-track {
-  background: #63a8d8;
+  background: var(--sky-left);
 }
 
 .search-section {
@@ -162,15 +164,15 @@ button {
   height: 58px;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.055);
-  box-shadow: 0 18px 55px rgba(3, 10, 22, 0.12);
+  background: var(--glass);
+  box-shadow: 0 18px 55px rgba(31, 38, 81, 0.18);
   backdrop-filter: blur(18px);
   transition: border-color 180ms ease, background 180ms ease;
 }
 
 .search-form:focus-within {
-  border-color: rgba(121, 188, 235, 0.42);
-  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(220, 232, 255, 0.16);
 }
 
 .search-icon {
@@ -178,7 +180,7 @@ button {
   height: 20px;
   margin-left: 20px;
   fill: none;
-  stroke: #9bb0ca;
+  stroke: rgba(255, 255, 255, 0.82);
   stroke-width: 1.8;
 }
 
@@ -195,7 +197,7 @@ button {
 }
 
 .search-form input::placeholder {
-  color: #8396af;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .location-button,
@@ -211,7 +213,7 @@ button {
   width: 42px;
   margin-right: 6px;
   place-items: center;
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--glass);
 }
 
 .location-button img {
@@ -224,11 +226,11 @@ button {
 .search-button {
   margin-right: 8px;
   padding: 0 18px;
-  color: #10243a;
-  background: linear-gradient(135deg, #dff5ff, #91ccef);
+  color: #fff;
+  background: var(--app-gradient);
   font-size: 13px;
   font-weight: 800;
-  box-shadow: 0 8px 24px rgba(115, 193, 236, 0.16);
+  box-shadow: 0 8px 24px rgba(31, 38, 81, 0.28);
 }
 
 .location-button:hover,
@@ -252,7 +254,7 @@ button {
   border: 1px solid transparent;
   border-radius: 999px;
   padding: 0 14px;
-  color: #91a4bd;
+  color: rgba(255, 255, 255, 0.72);
   background: transparent;
   font-size: 12px;
   font-weight: 700;
@@ -261,13 +263,13 @@ button {
 
 .quick-city:hover {
   color: #fff;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--glass);
 }
 
 .quick-city.active {
-  border-color: rgba(170, 211, 242, 0.16);
-  color: #dff3ff;
-  background: rgba(131, 194, 231, 0.13);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #fff;
+  background: var(--glass);
 }
 
 .error-message {
@@ -292,7 +294,7 @@ button {
   gap: 9px;
   height: 44px;
   margin-bottom: 10px;
-  color: #aec1d7;
+  color: rgba(255, 255, 255, 0.78);
   font-size: 12px;
 }
 
@@ -300,7 +302,7 @@ button {
   width: 18px;
   height: 18px;
   border: 2px solid rgba(255, 255, 255, 0.16);
-  border-top-color: #a9d6f4;
+  border-top-color: #fff;
   border-radius: 50%;
   animation: spin 700ms linear infinite;
 }
@@ -323,12 +325,9 @@ button {
 .current-card {
   border: 1px solid var(--line);
   border-radius: 24px;
-  background: var(--panel);
-  box-shadow: 0 24px 70px rgba(2, 8, 20, 0.24);
+  background: var(--glass);
+  box-shadow: 0 24px 70px rgba(31, 38, 81, 0.28);
   backdrop-filter: blur(22px);
-}
-
-.current-card {
   min-height: 510px;
   padding: 28px;
 }
@@ -341,7 +340,7 @@ button {
 
 .eyebrow {
   margin: 0 0 5px;
-  color: #91a7c2;
+  color: rgba(255, 255, 255, 0.68);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -356,7 +355,7 @@ button {
 
 .date-text {
   margin: 5px 0 0;
-  color: #91a5bd;
+  color: rgba(255, 255, 255, 0.68);
   font-size: 12px;
 }
 
@@ -365,11 +364,11 @@ button {
   align-items: center;
   gap: 7px;
   height: 30px;
-  border: 1px solid rgba(133, 209, 179, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
   padding: 0 10px;
-  color: #a7cbbd;
-  background: rgba(70, 146, 123, 0.09);
+  color: rgba(255, 255, 255, 0.86);
+  background: var(--glass);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -380,8 +379,8 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #75cfa9;
-  box-shadow: 0 0 10px rgba(117, 207, 169, 0.8);
+  background: #9ff0ca;
+  box-shadow: 0 0 10px rgba(159, 240, 202, 0.8);
 }
 
 .temperature-block {
@@ -399,7 +398,7 @@ button {
   place-items: center;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 50% 55%, rgba(139, 211, 246, 0.13), transparent 58%);
+    radial-gradient(circle at 50% 55%, rgba(208, 235, 255, 0.24), transparent 58%);
 }
 
 .weather-icon-wrap img {
@@ -425,7 +424,7 @@ button {
 
 .temperature-block p {
   margin: 16px 0 0 5px;
-  color: #a9bad0;
+  color: rgba(255, 255, 255, 0.82);
   font-size: 16px;
   font-weight: 600;
 }
@@ -442,16 +441,15 @@ button {
   min-width: 0;
   height: 82px;
   gap: 10px;
-  border: 1px solid rgba(180, 205, 235, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
   padding: 10px;
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--glass);
   transition: transform 180ms ease, background 180ms ease;
 }
 
 .metric-card:hover {
   transform: translateY(-3px);
-  background: rgba(255, 255, 255, 0.065);
 }
 
 .metric-icon {
@@ -469,14 +467,14 @@ button {
 }
 
 .metric-icon.amber { background: rgba(232, 180, 91, 0.12); }
-.metric-icon.blue { background: rgba(91, 166, 232, 0.12); }
+.metric-icon.blue { background: rgba(68, 164, 246, 0.18); }
 .metric-icon.teal { background: rgba(86, 187, 176, 0.12); }
-.metric-icon.violet { background: rgba(145, 137, 226, 0.12); }
+.metric-icon.violet { background: rgba(99, 102, 241, 0.18); }
 
 .metric-card p {
   overflow: hidden;
   margin: 0 0 3px;
-  color: #91a5bd;
+  color: rgba(255, 255, 255, 0.72);
   font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -545,9 +543,6 @@ button {
 
   .current-card {
     border-radius: 20px;
-  }
-
-  .current-card {
     min-height: 0;
     padding: 20px;
   }

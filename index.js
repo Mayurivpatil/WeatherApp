@@ -18,9 +18,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const humidityElement = document.getElementById('humidity-display');
     const windElement = document.getElementById('wind-display');
     const quickCityPills = document.querySelectorAll('.quick-city');
+    const dateElement = document.getElementById('date-display');
 
     let currentUnit = 'C'; // 'C' or 'F'
     let currentData = null;
+
+    function updateDate() {
+        if (!dateElement) return;
+        dateElement.textContent = new Intl.DateTimeFormat('en', {
+            weekday: 'long',
+            month: 'short',
+            day: 'numeric'
+        }).format(new Date());
+    }
+
+    updateDate();
+    setInterval(updateDate, 60 * 1000);
 
     // Fallback Data for popular cities
     const fallbackCities = {
@@ -210,7 +223,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (unitToggleBtn) {
         unitToggleBtn.addEventListener('click', () => {
             currentUnit = currentUnit === 'C' ? 'F' : 'C';
-            unitToggleBtn.textContent = `°${currentUnit}`;
+            const unitLabel = unitToggleBtn.querySelector('span:first-child');
+            if (unitLabel) unitLabel.textContent = `°${currentUnit}`;
+            unitToggleBtn.classList.toggle('fahrenheit', currentUnit === 'F');
             if (currentData) {
                 renderWeather(currentData);
             }
@@ -223,6 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const city = pill.getAttribute('data-city');
             if (city) {
                 searchInput.value = city;
+                quickCityPills.forEach(item => item.classList.toggle('active', item === pill));
                 fetchWeatherByCity(city);
             }
         });

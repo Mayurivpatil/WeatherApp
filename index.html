@@ -10,154 +10,103 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body class="bg-gradient-to-br from-sky-400 via-indigo-500 to-slate-900 text-white min-h-screen flex items-center justify-center p-4 antialiased selection:bg-white/30 selection:text-white">
-
-    <!-- Ambient Gradient Blobs -->
-    <div class="fixed top-1/4 left-1/4 w-96 h-96 bg-sky-300/30 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse"></div>
-    <div class="fixed bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse" style="animation-delay: 1.5s;"></div>
-
-    <!-- Main Container -->
-    <div class="w-full max-w-md glass-card rounded-3xl p-6 sm:p-8 shadow-2xl shadow-sky-950/40 relative overflow-hidden transition-all duration-300">
-        
-        <!-- Header & Unit Toggle -->
-        <div class="flex items-center justify-between mb-6">
-            <div class="flex items-center space-x-2">
-                <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-md">
-                    <img src="images/sun.png" alt="Logo" class="w-5 h-5 animate-spin-slow">
-                </div>
-                <h1 class="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-sky-100 to-sky-200">Atmosphere</h1>
-            </div>
-            <button id="unit-toggle" title="Toggle °C / °F" class="px-3 py-1 rounded-full glass-inner text-sm font-semibold hover:bg-white/30 transition-all duration-200 active:scale-95 border border-white/20">
-                °C
+<body>
+    <div class="weather-orb orb-one"></div>
+    <div class="weather-orb orb-two"></div>
+    <main class="dashboard">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Atmosphere home">
+                <span class="brand-mark">
+                    <img src="images/sun.png" alt="">
+                </span>
+                <span>Atmosphere</span>
+            </a>
+            <button id="unit-toggle" title="Toggle °C / °F" type="button" class="unit-toggle" aria-label="Toggle temperature unit">
+                <span>°C</span>
+                <span class="unit-track"><span class="unit-knob"></span></span>
             </button>
-        </div>
+        </header>
 
-        <!-- Search & Location Form -->
-        <form id="search-form" class="space-y-3 mb-6">
-            <div class="relative flex items-center">
-                <div class="absolute left-3.5 flex items-center pointer-events-none text-sky-200">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                </div>
-                <input 
-                    type="text" 
-                    id="simple-search" 
-                    class="w-full pl-11 pr-24 py-3 rounded-2xl glass-input text-white text-sm font-medium placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-sky-300/50 transition-all"
-                    placeholder="Search city (e.g., London, Pune)..." 
-                    required 
-                />
-                <div class="absolute right-2 flex items-center space-x-1">
-                    <button 
-                        type="button" 
-                        id="location-btn" 
-                        title="Use My Location"
-                        class="p-2 rounded-xl hover:bg-white/20 transition-all text-sky-100 hover:text-white"
-                    >
-                        <img src="images/location.png" alt="Location" class="w-4 h-4 invert opacity-90 hover:opacity-100">
-                    </button>
-                    <button 
-                        type="submit" 
-                        class="px-3.5 py-1.5 bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-white rounded-xl text-xs font-semibold shadow-md shadow-sky-900/30 transition-all active:scale-95"
-                    >
-                        Search
-                    </button>
-                </div>
+        <section class="search-section" aria-label="Weather search">
+            <form id="search-form" class="search-form">
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
+                </svg>
+                <input type="text" id="simple-search" placeholder="Search city..." aria-label="City name" required>
+                <button type="button" id="location-btn" title="Use my location" class="location-button" aria-label="Use my location">
+                    <img src="images/location.png" alt="">
+                </button>
+                <button type="submit" class="search-button">Search</button>
+            </form>
+            <div class="quick-cities" aria-label="Popular cities">
+                <button type="button" class="quick-city active" data-city="Pune">Pune</button>
+                <button type="button" class="quick-city" data-city="London">London</button>
+                <button type="button" class="quick-city" data-city="New York">New York</button>
+                <button type="button" class="quick-city" data-city="Tokyo">Tokyo</button>
             </div>
-        </form>
+        </section>
 
-        <!-- Quick Suggestions Pills -->
-        <div class="flex items-center space-x-2 overflow-x-auto pb-2 mb-6 scrollbar-none text-xs font-medium">
-            <span class="text-white/60 shrink-0">Popular:</span>
-            <button type="button" class="quick-city px-3 py-1 rounded-full glass-inner hover:bg-white/30 transition-all shrink-0" data-city="Pune">Pune</button>
-            <button type="button" class="quick-city px-3 py-1 rounded-full glass-inner hover:bg-white/30 transition-all shrink-0" data-city="London">London</button>
-            <button type="button" class="quick-city px-3 py-1 rounded-full glass-inner hover:bg-white/30 transition-all shrink-0" data-city="New York">New York</button>
-            <button type="button" class="quick-city px-3 py-1 rounded-full glass-inner hover:bg-white/30 transition-all shrink-0" data-city="Tokyo">Tokyo</button>
+        <div id="error-message" class="error-message hidden" role="alert"></div>
+
+        <div id="loading-state" class="loading-state hidden" aria-live="polite">
+            <span class="loader"></span>
+            <span>Updating weather...</span>
         </div>
 
-        <!-- Error Notification -->
-        <div id="error-message" class="hidden mb-4 p-3 rounded-xl bg-red-500/20 border border-red-400/30 text-red-100 text-xs font-medium text-center backdrop-blur-md"></div>
-
-        <!-- Loading State Indicator -->
-        <div id="loading-state" class="hidden my-8 text-center">
-            <div class="inline-block w-8 h-8 border-3 border-white/30 border-t-white rounded-full animate-spin"></div>
-            <p class="text-xs text-white/70 mt-2 font-medium">Fetching weather data...</p>
-        </div>
-
-        <!-- Weather Main Display -->
-        <div id="weather-content" class="transition-opacity duration-300">
-            <div class="flex flex-col items-center justify-center my-6">
-                <!-- Dynamic Weather Icon -->
-                <div class="relative mb-2">
-                    <img id="weather-main-icon" src="images/sun.png" alt="Weather condition" class="w-28 h-28 object-contain drop-shadow-xl animate-float" />
+        <section id="weather-content" class="weather-layout">
+            <article class="current-card">
+                <div class="current-top">
+                    <div>
+                        <p class="eyebrow">Current weather</p>
+                        <h1 id="location-display">Pune, IN</h1>
+                        <p id="date-display" class="date-text">Today</p>
+                    </div>
+                    <span class="live-badge"><span></span> Live</span>
                 </div>
-                
-                <!-- Main Temperature & Condition -->
-                <h2 id="temp-display" class="text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white to-sky-100 my-1">
-                    23°C
-                </h2>
-                <p id="condition-display" class="text-lg font-medium text-sky-100 tracking-wide">
-                    Rainy Day
-                </p>
 
-                <!-- City & Country -->
-                <div class="flex items-center space-x-1.5 mt-2 px-3 py-1 rounded-full glass-inner text-xs font-medium text-sky-100">
-                    <img src="images/street_view.png" alt="City icon" class="w-3.5 h-3.5 invert opacity-80">
-                    <span id="location-display">Pune, IN</span>
-                </div>
-            </div>
-
-            <!-- Weather Details Grid -->
-            <div id="weatherResult" class="glass-inner rounded-2xl p-5 grid grid-cols-2 gap-4 border border-white/20 mt-6">
-                <!-- Feels Like -->
-                <div class="flex items-center space-x-3 p-2 rounded-xl hover:bg-white/10 transition-colors">
-                    <div class="p-2 rounded-lg bg-amber-400/20 border border-amber-300/30 shrink-0">
-                        <img src="images/temperature.png" alt="Temperature" class="w-5 h-5">
+                <div class="temperature-block">
+                    <div class="weather-icon-wrap">
+                        <img id="weather-main-icon" src="images/sun.png" alt="Weather condition">
                     </div>
                     <div>
-                        <h3 id="feels-like-display" class="text-base font-bold text-white leading-tight">24°C</h3>
-                        <p class="text-xs font-medium text-sky-200">Feels Like</p>
+                        <h2 id="temp-display">23°C</h2>
+                        <p id="condition-display">Rainy Day</p>
                     </div>
                 </div>
 
-                <!-- Rain / Precipitation -->
-                <div class="flex items-center space-x-3 p-2 rounded-xl hover:bg-white/10 transition-colors">
-                    <div class="p-2 rounded-lg bg-blue-400/20 border border-blue-300/30 shrink-0">
-                        <img src="images/rain.png" alt="Rain" class="w-5 h-5">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-icon amber"><img src="images/temperature.png" alt=""></span>
+                        <div>
+                            <p>Feels like</p>
+                            <strong id="feels-like-display">24°C</strong>
+                        </div>
                     </div>
-                    <div>
-                        <h3 id="rain-display" class="text-base font-bold text-white leading-tight">12 mm</h3>
-                        <p class="text-xs font-medium text-sky-200">Rainfall</p>
+                    <div class="metric-card">
+                        <span class="metric-icon blue"><img src="images/rain.png" alt=""></span>
+                        <div>
+                            <p>Rainfall</p>
+                            <strong id="rain-display">12 mm</strong>
+                        </div>
                     </div>
-                </div>
-
-                <!-- Humidity -->
-                <div class="flex items-center space-x-3 p-2 rounded-xl hover:bg-white/10 transition-colors">
-                    <div class="p-2 rounded-lg bg-teal-400/20 border border-teal-300/30 shrink-0">
-                        <img src="images/humidity.png" alt="Humidity" class="w-5 h-5">
+                    <div class="metric-card">
+                        <span class="metric-icon teal"><img src="images/humidity.png" alt=""></span>
+                        <div>
+                            <p>Humidity</p>
+                            <strong id="humidity-display">82%</strong>
+                        </div>
                     </div>
-                    <div>
-                        <h3 id="humidity-display" class="text-base font-bold text-white leading-tight">40%</h3>
-                        <p class="text-xs font-medium text-sky-200">Humidity</p>
-                    </div>
-                </div>
-
-                <!-- Wind Speed -->
-                <div class="flex items-center space-x-3 p-2 rounded-xl hover:bg-white/10 transition-colors">
-                    <div class="p-2 rounded-lg bg-indigo-400/20 border border-indigo-300/30 shrink-0">
-                        <img src="images/wind.png" alt="Wind" class="w-5 h-5">
-                    </div>
-                    <div>
-                        <h3 id="wind-display" class="text-base font-bold text-white leading-tight">18 km/h</h3>
-                        <p class="text-xs font-medium text-sky-200">Wind Speed</p>
+                    <div class="metric-card">
+                        <span class="metric-icon violet"><img src="images/wind.png" alt=""></span>
+                        <div>
+                            <p>Wind speed</p>
+                            <strong id="wind-display">18 km/h</strong>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Script -->
+            </article>
+        </section>
+    </main>
     <script src="index.js"></script>
 </body>
 </html>
